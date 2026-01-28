@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эксперт Медитации | Золотая Коллекция</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --bg-card-hover: #22222f;
+            --text-primary: #f0f0f5;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f4d03f;
+            --accent-gold-dim: rgba(212, 175, 55, 0.15);
+            --accent-teal: #2dd4bf;
+            --accent-teal-dim: rgba(45, 212, 191, 0.15);
+            --accent-purple: #a78bfa;
+            --accent-purple-dim: rgba(167, 139, 250, 0.15);
+            --accent-red: #f87171;
+            --accent-red-dim: rgba(248, 113, 113, 0.15);
+            --accent-green: #4ade80;
+            --accent-green-dim: rgba(74, 222, 128, 0.15);
+            --accent-blue: #60a5fa;
+            --accent-blue-dim: rgba(96, 165, 250, 0.15);
+            --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+            --gradient-dark: linear-gradient(180deg, #0a0a0f 0%, #12121a 100%);
+            --gradient-card: linear-gradient(145deg, #1a1a25 0%, #12121a 100%);
+            --gradient-radial: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            --shadow-glow: 0 0 60px rgba(212, 175, 55, 0.15);
+            --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.3);
+            --border-subtle: 1px solid rgba(212, 175, 55, 0.1);
+            --border-card: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 90% 80%, rgba(167, 139, 250, 0.05) 0%, transparent 40%),
+                radial-gradient(ellipse 50% 30% at 10% 60%, rgba(45, 212, 191, 0.04) 0%, transparent 40%),
+                var(--gradient-dark);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .gold-text {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-gold);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-small {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero h1 {
+            max-width: 900px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.6s forwards;
+            opacity: 0;
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            pointer-events: none;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .hero-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid var(--accent-gold);
+            animation: pulse-ring 4s ease-in-out infinite;
+        }
+
+        .hero-circle:nth-child(1) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 0s;
+        }
+
+        .hero-circle:nth-child(2) {
+            width: 350px;
+            height: 350px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 0.5s;
+        }
+
+        .hero-circle:nth-child(3) {
+            width: 500px;
+            height: 500px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-secondary);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header p {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 4rem 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: var(--gradient-card);
+            border-radius: 24px;
+            border: var(--border-card);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-radial);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* What You'll Learn Section */
+        .learn-section {
+            padding: 8rem 2rem;
+        }
+
+        .learn-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .learn-card {
+            padding: 2.5rem;
+            background: var(--gradient-card);
+            border-radius: 24px;
+            border: var(--border-card);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .learn-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .learn-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .learn-card:nth-child(1) .learn-icon { background: var(--accent-teal-dim); }
+        .learn-card:nth-child(2) .learn-icon { background: var(--accent-purple-dim); }
+        .learn-card:nth-child(3) .learn-icon { background: var(--accent-gold-dim); }
+        .learn-card:nth-child(4) .learn-icon { background: var(--accent-green-dim); }
+        .learn-card:nth-child(5) .learn-icon { background: var(--accent-blue-dim); }
+        .learn-card:nth-child(6) .learn-icon { background: var(--accent-red-dim); }
+
+        .learn-card h4 {
+            margin-bottom: 0.8rem;
+        }
+
+        .learn-card p {
+            font-size: 0.95rem;
+        }
+
+        /* Brain Diagram Section */
+        .brain-section {
+            padding: 8rem 2rem;
+            background: var(--bg-secondary);
+            border-radius: 40px;
+            margin: 4rem auto;
+            max-width: 1400px;
+        }
+
+        .brain-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .brain-visual {
+            position: relative;
+            aspect-ratio: 1;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .brain-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .brain-zone {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .brain-zone:hover {
+            filter: brightness(1.3) drop-shadow(0 0 10px currentColor);
+        }
+
+        .brain-info h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .brain-info > p {
+            margin-bottom: 2rem;
+        }
+
+        .zone-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .zone-card {
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            border-left: 3px solid var(--accent-green);
+            transition: all 0.3s ease;
+        }
+
+        .zone-card:hover {
+            background: rgba(0, 0, 0, 0.4);
+            transform: translateX(5px);
+        }
+
+        .zone-card.red {
+            border-left-color: var(--accent-red);
+        }
+
+        .zone-card.purple {
+            border-left-color: var(--accent-purple);
+        }
+
+        .zone-card.teal {
+            border-left-color: var(--accent-teal);
+        }
+
+        .zone-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .zone-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-green);
+        }
+
+        .zone-card.red .zone-indicator { background: var(--accent-red); }
+        .zone-card.purple .zone-indicator { background: var(--accent-purple); }
+        .zone-card.teal .zone-indicator { background: var(--accent-teal); }
+
+        .zone-card p {
+            font-size: 0.9rem;
+        }
+
+        /* Neural Effects Diagram */
+        .neural-effects {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .effect-card {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            border: var(--border-card);
+        }
+
+        .effect-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 1rem;
+            background: var(--accent-gold-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .effect-card h5 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .effect-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 10rem;
+            color: rgba(212, 175, 55, 0.1);
+            line-height: 1;
+        }
+
+        blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-style: italic;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1rem;
+            color: var(--accent-gold);
+            font-style: normal;
+        }
+
+        /* Meditation Levels */
+        .levels-section {
+            padding: 8rem 2rem;
+        }
+
+        .levels-timeline {
+            position: relative;
+            margin-top: 4rem;
+        }
+
+        .levels-line {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                var(--accent-teal) 0%, 
+                var(--accent-blue) 20%, 
+                var(--accent-purple) 40%, 
+                var(--accent-gold) 60%, 
+                var(--accent-green) 80%, 
+                var(--accent-gold-light) 100%);
+            opacity: 0.3;
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .level-card {
+            position: relative;
+            padding: 2rem 1.5rem;
+            background: var(--gradient-card);
+            border-radius: 24px;
+            border: var(--border-card);
+            text-align: center;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .level-card:nth-child(1)::before { background: var(--accent-teal); }
+        .level-card:nth-child(2)::before { background: var(--accent-blue); }
+        .level-card:nth-child(3)::before { background: var(--accent-purple); }
+        .level-card:nth-child(4)::before { background: var(--accent-gold); }
+        .level-card:nth-child(5)::before { background: var(--accent-green); }
+        .level-card:nth-child(6)::before { background: var(--gradient-gold); }
+
+        .level-card:hover::before {
+            opacity: 1;
+        }
+
+        .level-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .level-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .level-card:nth-child(1) .level-number { background: var(--accent-teal-dim); color: var(--accent-teal); }
+        .level-card:nth-child(2) .level-number { background: var(--accent-blue-dim); color: var(--accent-blue); }
+        .level-card:nth-child(3) .level-number { background: var(--accent-purple-dim); color: var(--accent-purple); }
+        .level-card:nth-child(4) .level-number { background: var(--accent-gold-dim); color: var(--accent-gold); }
+        .level-card:nth-child(5) .level-number { background: var(--accent-green-dim); color: var(--accent-green); }
+        .level-card:nth-child(6) .level-number { background: var(--gradient-gold); color: var(--bg-primary); }
+
+        .level-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .level-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .level-card p {
+            font-size: 0.85rem;
+        }
+
+        /* Practices Section - EXPANDED */
+        .practices-section {
+            padding: 8rem 2rem;
+            background: var(--bg-secondary);
+            border-radius: 40px;
+            margin: 4rem auto;
+            max-width: 1400px;
+        }
+
+        .practice-detail {
+            margin-bottom: 6rem;
+            padding-bottom: 6rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .practice-detail:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .practice-header-large {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2rem;
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+
+        .practice-icon-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: var(--accent-gold-dim);
+        }
+
+        .practice-title-block h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .practice-title-block p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .practice-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .practice-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tag-beginner { background: var(--accent-green-dim); color: var(--accent-green); }
+        .tag-intermediate { background: var(--accent-blue-dim); color: var(--accent-blue); }
+        .tag-advanced { background: var(--accent-purple-dim); color: var(--accent-purple); }
+        .tag-type { background: var(--accent-gold-dim); color: var(--accent-gold); }
+
+        .practice-meta {
+            text-align: right;
+        }
+
+        .practice-duration-large {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .practice-frequency {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .practice-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .practice-left h4,
+        .practice-right h4 {
+            font-size: 1rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .practice-description {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Step by Step Instructions */
+        .practice-steps-detailed {
+            margin-bottom: 2rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .step-item:hover {
+            background: rgba(0, 0, 0, 0.3);
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background: var(--accent-gold-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+        }
+
+        .step-content h5 {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .step-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Brain Effects Visual */
+        .brain-effects {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .brain-effect-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .brain-effect-item:last-child {
+            border-bottom: none;
+        }
+
+        .effect-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .effect-up { background: var(--accent-green); }
+        .effect-down { background: var(--accent-red); }
+        .effect-balance { background: var(--accent-purple); }
+
+        .brain-effect-item span {
+            font-size: 0.95rem;
+        }
+
+        .effect-value {
+            margin-left: auto;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .effect-value.positive { color: var(--accent-green); }
+        .effect-value.negative { color: var(--accent-red); }
+
+        /* Tips & Warnings */
+        .practice-tips {
+            background: var(--accent-green-dim);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .practice-tips h5 {
+            color: var(--accent-green);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .practice-tips ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .practice-tips li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 0.3rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .practice-tips li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+        }
+
+        .practice-warnings {
+            background: var(--accent-red-dim);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .practice-warnings h5 {
+            color: var(--accent-red);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .practice-warnings ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .practice-warnings li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding: 0.3rem 0;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .practice-warnings li::before {
+            content: '⚠';
+            position: absolute;
+            left: 0;
+            color: var(--accent-red);
+        }
+
+        /* Progress Chart */
+        .progress-chart {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .progress-chart h5 {
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .progress-weeks {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .progress-week {
+            flex: 1;
+            text-align: center;
+        }
+
+        .progress-bar {
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--gradient-gold);
+            border-radius: 8px;
+            transition: height 0.5s ease;
+        }
+
+        .progress-week span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Monthly Program */
+        .program-section {
+            padding: 8rem 2rem;
+        }
+
+        .program-timeline {
+            margin-top: 3rem;
+        }
+
+        .week-block {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: var(--gradient-card);
+            border-radius: 24px;
+            border: var(--border-card);
+            transition: all 0.3s ease;
+        }
+
+        .week-block:hover {
+            border-color: rgba(212, 175, 55, 0.2);
+            transform: translateX(5px);
+        }
+
+        .week-label {
+            text-align: center;
+            padding: 1rem;
+            background: var(--accent-gold-dim);
+            border-radius: 16px;
+            height: fit-content;
+        }
+
+        .week-label span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .week-label strong {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .week-content h4 {
+            margin-bottom: 0.8rem;
+        }
+
+        .week-content > p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .week-schedule {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+        }
+
+        .schedule-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            background: var(--accent-gold-dim);
+        }
+
+        .schedule-item span {
+            font-size: 0.9rem;
+        }
+
+        /* Mental Health Section */
+        .mental-health-section {
+            padding: 8rem 2rem;
+        }
+
+        .disorders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .disorder-card {
+            padding: 2rem;
+            background: var(--gradient-card);
+            border-radius: 24px;
+            border: var(--border-card);
+            transition: all 0.3s ease;
+        }
+
+        .disorder-card:hover {
+            transform: scale(1.02);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .disorder-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .disorder-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: var(--accent-red-dim);
+        }
+
+        .disorder-header h4 {
+            margin: 0;
+        }
+
+        .disorder-card p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .solution-block {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .solution-block h5 {
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .solution-block p {
+            font-size: 0.85rem;
+            margin: 0;
+            color: var(--text-muted);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: var(--bg-secondary);
+            border-radius: 40px;
+            margin: 4rem auto;
+            max-width: 1000px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            margin-bottom: 2rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: var(--border-subtle);
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .levels-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .practice-content {
+                grid-template-columns: 1fr;
+            }
+
+            .learn-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .brain-container {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .levels-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .practice-header-large {
+                grid-template-columns: 1fr;
+            }
+
+            .practice-meta {
+                text-align: left;
+            }
+
+            .neural-effects {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .week-block {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .levels-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .learn-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .neural-effects {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <!-- Particles -->
+    <div class="particles">
+        <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+        <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+        <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+        <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+        <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+        <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+        <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+        <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Эксперт Медитации</div>
+        <ul class="nav-links">
+            <li><a href="#about">О курсе</a></li>
+            <li><a href="#brain">Нейронаука</a></li>
+            <li><a href="#levels">Уровни</a></li>
+            <li><a href="#practices">Практики</a></li>
+            <li><a href="#program">Программа</a></li>
+            <li><a href="#mental">Саморегуляция</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-visual">
+            <div class="hero-circle"></div>
+            <div class="hero-circle"></div>
+            <div class="hero-circle"></div>
+        </div>
+        
+        <span class="hero-badge">
+            ✦ Золотая Коллекция Медитаций
+        </span>
+        <h1>Научитесь управлять<br>своим <span>сознанием</span></h1>
+        <p class="hero-subtitle">Интегральный подход к медитации на основе нейрофизиологии, буддийских практик и современной психологии</p>
+        <div class="hero-cta">
+            <a href="#practices" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Начать практику
+            </a>
+            <a href="#brain" class="btn btn-secondary">Узнать о методе</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="about">
+        <div class="stats">
+            <div class="stat-card fade-in">
+                <div class="stat-icon">🧘</div>
+                <div class="stat-number">6</div>
+                <div class="stat-label">Уровней практики</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon">📚</div>
+                <div class="stat-number">34</div>
+                <div class="stat-label">Лекции в курсе</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-number">12+</div>
+                <div class="stat-label">Практик медитации</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-icon">✨</div>
+                <div class="stat-number">∞</div>
+                <div class="stat-label">Потенциал сознания</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You'll Learn -->
+    <section class="learn-section">
+        <div class="section-header fade-in">
+            <span class="section-label">Чему вы научитесь</span>
+            <h2>Трансформация сознания<br>через науку и практику</h2>
+            <p>Курс объединяет древние традиции и современную нейрофизиологию</p>
+        </div>
+
+        <div class="learn-grid">
+            <div class="learn-card fade-in">
+                <div class="learn-icon">🧠</div>
+                <h4>Нейропластичность</h4>
+                <p>Как медитация меняет структуру мозга и формирует новые нейронные связи</p>
+            </div>
+            <div class="learn-card fade-in">
+                <div class="learn-icon">💆</div>
+                <h4>Управление стрессом</h4>
+                <p>Техники снижения активности миндалины и кортизола в крови</p>
+            </div>
+            <div class="learn-card fade-in">
+                <div class="learn-icon">🎯</div>
+                <h4>Концентрация</h4>
+                <p>Развитие устойчивого внимания и способности фокусироваться</p>
+            </div>
+            <div class="learn-card fade-in">
+                <div class="learn-icon">💛</div>
+                <h4>Эмоциональный баланс</h4>
+                <p>Активация центров положительных эмоций по собственной воле</p>
+            </div>
+            <div class="learn-card fade-in">
+                <div class="learn-icon">🌊</div>
+                <h4>Пространственное сознание</h4>
+                <p>Расширение восприятия и развитие сенсорной чувствительности</p>
+            </div>
+            <div class="learn-card fade-in">
+                <div class="learn-icon">✨</div>
+                <h4>Состояние ригпа</h4>
+                <p>Безопорное присутствие — высшая форма медитативного опыта</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brain Diagram Section -->
+    <section id="brain" class="brain-section">
+        <div class="section-header fade-in">
+            <span class="section-label">Нейрофизиология</span>
+            <h2>Как медитация меняет мозг</h2>
+            <p>Научно доказанные механизмы воздействия практики на нервную систему</p>
+        </div>
+
+        <div class="brain-container">
+            <div class="brain-visual fade-in">
+                <svg class="brain-svg" viewBox="0 0 400 400" fill="none">
+                    <!-- Brain outline -->
+                    <ellipse cx="200" cy="180" rx="150" ry="130" fill="#1a1a25" stroke="rgba(212, 175, 55, 0.3)" stroke-width="2"/>
+                    
+                    <!-- Prefrontal Cortex (Green Zone) -->
+                    <path class="brain-zone" d="M120 140 Q140 100 200 95 Q260 100 280 140 Q270 160 200 165 Q130 160 120 140Z" 
+                          fill="rgba(74, 222, 128, 0.3)" stroke="#4ade80" stroke-width="2">
+                        <title>Лобная доля — Центр управления</title>
+                    </path>
+                    <text x="200" y="130" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="600">ЛОБНАЯ ДОЛЯ</text>
+                    
+                    <!-- Amygdala (Red Zone) -->
+                    <ellipse class="brain-zone" cx="160" cy="200" rx="25" ry="20" 
+                             fill="rgba(248, 113, 113, 0.4)" stroke="#f87171" stroke-width="2">
+                        <title>Миндалина — Центр страха</title>
+                    </ellipse>
+                    <ellipse class="brain-zone" cx="240" cy="200" rx="25" ry="20" 
+                             fill="rgba(248, 113, 113, 0.4)" stroke="#f87171" stroke-width="2">
+                        <title>Миндалина — Центр страха</title>
+                    </ellipse>
+                    <text x="200" y="205" text-anchor="middle" fill="#f87171" font-size="9">МИНДАЛИНА</text>
+                    
+                    <!-- Limbic System (Emotions) -->
+                    <path class="brain-zone" d="M150 220 Q200 250 250 220 Q240 260 200 270 Q160 260 150 220Z" 
+                          fill="rgba(167, 139, 250, 0.3)" stroke="#a78bfa" stroke-width="2">
+                        <title>Лимбическая система — Эмоции</title>
+                    </path>
+                    <text x="200" y="250" text-anchor="middle" fill="#a78bfa" font-size="9">ЛИМБИКА</text>
+                    
+                    <!-- Sensory Areas -->
+                    <ellipse class="brain-zone" cx="100" cy="180" rx="30" ry="40" 
+                             fill="rgba(45, 212, 191, 0.2)" stroke="#2dd4bf" stroke-width="2">
+                        <title>Сенсорная кора</title>
+                    </ellipse>
+                    <ellipse class="brain-zone" cx="300" cy="180" rx="30" ry="40" 
+                             fill="rgba(45, 212, 191, 0.2)" stroke="#2dd4bf" stroke-width="2">
+                        <title>Сенсорная кора</title>
+                    </ellipse>
+                    
+                    <!-- Neural connections -->
+                    <g opacity="0.6">
+                        <line x1="200" y1="140" x2="160" y2="200" stroke="#d4af37" stroke-width="1" stroke-dasharray="4,4">
+                            <animate attributeName="stroke-dashoffset" from="8" to="0" dur="1s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="200" y1="140" x2="240" y2="200" stroke="#d4af37" stroke-width="1" stroke-dasharray="4,4">
+                            <animate attributeName="stroke-dashoffset" from="8" to="0" dur="1s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="200" y1="165" x2="200" y2="220" stroke="#d4af37" stroke-width="1" stroke-dasharray="4,4">
+                            <animate attributeName="stroke-dashoffset" from="8" to="0" dur="1.2s" repeatCount="indefinite"/>
+                        </line>
+                    </g>
+                    
+                    <!-- Labels -->
+                    <text x="200" y="340" text-anchor="middle" fill="#a0a0b0" font-size="11">Нажмите на зоны для подробностей</text>
+                </svg>
+            </div>
+            
+            <div class="brain-info fade-in">
+                <h2>Нейрофизиология<br>медитации</h2>
+                <p>Медитация — это научно обоснованный метод тренировки мозга. Понимание работы нейронных сетей помогает практиковать осознанно и эффективно.</p>
+                
+                <div class="zone-cards">
+                    <div class="zone-card">
+                        <h4><span class="zone-indicator"></span> Лобная доля — Центр управления</h4>
+                        <p>Отвечает за внимание, принятие решений, волевой контроль. Медитация увеличивает толщину коры и создаёт «ноль со знаком плюс».</p>
+                    </div>
+                    
+                    <div class="zone-card red">
+                        <h4><span class="zone-indicator"></span> Миндалина — Сигнал тревоги</h4>
+                        <p>Центр страха и стресса. 8 недель практики уменьшают её объём на 5-10% и снижают реактивность.</p>
+                    </div>
+                    
+                    <div class="zone-card purple">
+                        <h4><span class="zone-indicator"></span> Лимбическая система — Эмоции</h4>
+                        <p>Баланс между «красными» и «зелёными» зонами определяет ваше базовое эмоциональное состояние.</p>
+                    </div>
+                    
+                    <div class="zone-card teal">
+                        <h4><span class="zone-indicator"></span> Сенсорная кора — Восприятие</h4>
+                        <p>Развитие сенсорики расширяет восприятие и создаёт фундамент для безопорной медитации.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Neural Effects -->
+        <div class="neural-effects fade-in">
+            <div class="effect-card">
+                <div class="effect-icon">📉</div>
+                <h5>Кортизол</h5>
+                <p>Снижение на 23% за 8 недель</p>
+            </div>
+            <div class="effect-card">
+                <div class="effect-icon">📈</div>
+                <h5>ГАМК</h5>
+                <p>Рост тормозных нейронов</p>
+            </div>
+            <div class="effect-card">
+                <div class="effect-icon">🧬</div>
+                <h5>Теломеры</h5>
+                <p>Замедление старения клеток</p>
+            </div>
+            <div class="effect-card">
+                <div class="effect-icon">💜</div>
+                <h5>Серотонин</h5>
+                <p>Повышение уровня счастья</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="quote-section fade-in">
+        <blockquote>
+            «Мы можем генерировать радость и состояние баланса независимо от внешних обстоятельств. Это то, что отличает нас от животных.»
+        </blockquote>
+        <p class="quote-author">— Из курса «Эксперт Медитации»</p>
+    </section>
+
+    <!-- Meditation Levels -->
+    <section id="levels" class="levels-section">
+        <div class="section-header fade-in">
+            <span class="section-label">Золотая Коллекция</span>
+            <h2>6 уровней практики</h2>
+            <p>От работы с телом до состояния ригпа — последовательный путь развития</p>
+        </div>
+        
+        <div class="levels-timeline">
+            <div class="levels-line"></div>
+            <div class="levels-grid">
+                <div class="level-card fade-in">
+                    <div class="level-icon">🧘</div>
+                    <div class="level-number">1</div>
+                    <h3>Телесный</h3>
+                    <p>Развитие сенсорики через йогу и пранаямы. Тело — фундамент практики.</p>
+                </div>
+                
+                <div class="level-card fade-in">
+                    <div class="level-icon">🌊</div>
+                    <div class="level-number">2</div>
+                    <h3>Пространственный</h3>
+                    <p>Управление вниманием. Внутренний объём и чувствительность к миру.</p>
+                </div>
+                
+                <div class="level-card fade-in">
+                    <div class="level-icon">💛</div>
+                    <div class="level-number">3</div>
+                    <h3>Эмоциональный</h3>
+                    <p>Запуск центров положительных эмоций. Эмпатия и внутренняя радость.</p>
+                </div>
+                
+                <div class="level-card fade-in">
+                    <div class="level-icon">🧠</div>
+                    <div class="level-number">4</div>
+                    <h3>Когнитивный</h3>
+                    <p>Перепрошивка паттернов мышления. Освобождение от клеш.</p>
+                </div>
+                
+                <div class="level-card fade-in">
+                    <div class="level-icon">🎯</div>
+                    <div class="level-number">5</div>
+                    <h3>Поведенческий</h3>
+                    <p>Адаптивность в социуме. Интеграция в повседневную жизнь.</p>
+                </div>
+                
+                <div class="level-card fade-in">
+                    <div class="level-icon">✨</div>
+                    <div class="level-number">6</div>
+                    <h3>Безопорный</h3>
+                    <p>Состояние ригпа. Чистое присутствие без усилий и концепций.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILED PRACTICES SECTION -->
+    <section id="practices" class="practices-section">
+        <div class="section-header fade-in">
+            <span class="section-label">Практики</span>
+            <h2>Детальное руководство</h2>
+            <p>Пошаговые инструкции для каждой техники с объяснением механизмов работы</p>
+        </div>
+
+        <!-- Practice 1: Анапанасати -->
+        <div class="practice-detail fade-in">
+            <div class="practice-header-large">
+                <div class="practice-icon-large">🌬️</div>
+                <div class="practice-title-block">
+                    <h3>Анапанасати</h3>
+                    <p>Медитация осознанного дыхания — фундаментальная практика для развития концентрации</p>
+                    <div class="practice-tags">
+                        <span class="practice-tag tag-beginner">Начинающий</span>
+                        <span class="practice-tag tag-type">Опорная</span>
+                        <span class="practice-tag tag-type">Концентрация</span>
+                    </div>
+                </div>
+                <div class="practice-meta">
+                    <div class="practice-duration-large">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                        </svg>
+                        10-20 минут
+                    </div>
+                    <div class="practice-frequency">Ежедневно, утром</div>
+                </div>
+            </div>
+
+            <div class="practice-content">
+                <div class="practice-left">
+                    <h4>📖 Описание техники</h4>
+                    <p class="practice-description">
+                        Анапанасати (пали: «осознанность дыхания») — древнейшая техника, которую использовал сам Будда. 
+                        Вы направляете внимание на естественное дыхание, не контролируя его. При отвлечении — мягко возвращаетесь.
+                        Это простейшая, но мощнейшая практика для тренировки «мышцы внимания».
+                    </p>
+
+                    <h4>🚀 Пошаговая инструкция</h4>
+                    <div class="practice-steps-detailed">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h5>Подготовка</h5>
+                                <p>Сядьте с прямой спиной. Руки на коленях. Закройте глаза. Сделайте 3 глубоких вдоха-выдоха.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h5>Найдите точку фокуса</h5>
+                                <p>Направьте внимание на ощущение движения воздуха в ноздрях. Почувствуйте прохладу вдоха и тепло выдоха.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h5>Наблюдайте без контроля</h5>
+                                <p>Не управляйте дыханием — просто наблюдайте. Пусть оно идёт естественно: короткое, длинное, глубокое, поверхностное.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h5>Момент осознания</h5>
+                                <p>Когда заметите, что отвлеклись — это момент осознанности! Мягко, без самокритики, верните внимание к дыханию.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h5>Завершение</h5>
+                                <p>По звуку таймера сделайте 3 глубоких вдоха. Медленно откройте глаза. Посидите ещё минуту.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-right">
+                    <h4>🧠 Воздействие на мозг</h4>
+                    <div class="brain-effects">
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-up"></div>
+                            <span>Активность лобной доли</span>
+                            <span class="effect-value positive">+27%</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-down"></div>
+                            <span>Активность миндалины</span>
+                            <span class="effect-value negative">-15%</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-up"></div>
+                            <span>ГАМК-торможение</span>
+                            <span class="effect-value positive">+20%</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-balance"></div>
+                            <span>Альфа-волны (8-12 Гц)</span>
+                            <span class="effect-value positive">↑</span>
+                        </div>
+                    </div>
+
+                    <h4>📈 Прогресс освоения</h4>
+                    <div class="progress-chart">
+                        <h5>Типичная динамика за 4 недели:</h5>
+                        <div class="progress-weeks">
+                            <div class="progress-week">
+                                <div class="progress-bar"><div class="progress-fill" style="height: 25%;"></div></div>
+                                <span>Неделя 1</span>
+                            </div>
+                            <div class="progress-week">
+                                <div class="progress-bar"><div class="progress-fill" style="height: 45%;"></div></div>
+                                <span>Неделя 2</span>
+                            </div>
+                            <div class="progress-week">
+                                <div class="progress-bar"><div class="progress-fill" style="height: 65%;"></div></div>
+                                <span>Неделя 3</span>
+                            </div>
+                            <div class="progress-week">
+                                <div class="progress-bar"><div class="progress-fill" style="height: 85%;"></div></div>
+                                <span>Неделя 4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="practice-tips">
+                        <h5>✓ Советы</h5>
+                        <ul>
+                            <li>Практикуйте в одно и то же время</li>
+                            <li>Начните с 5 минут, постепенно увеличивайте</li>
+                            <li>Отвлечения — это норма, не боритесь</li>
+                            <li>Используйте таймер с мягким звуком</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-warnings">
+                        <h5>⚠ Предостережения</h5>
+                        <ul>
+                            <li>Не практикуйте сразу после еды</li>
+                            <li>При головокружении — откройте глаза</li>
+                            <li>Не форсируйте дыхание</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice 2: Распускание тела -->
+        <div class="practice-detail fade-in">
+            <div class="practice-header-large">
+                <div class="practice-icon-large" style="background: var(--accent-purple-dim);">🔥</div>
+                <div class="practice-title-block">
+                    <h3>Распускание тела</h3>
+                    <p>Пространственная медитация для развития сенсорики и активации центров положительных эмоций</p>
+                    <div class="practice-tags">
+                        <span class="practice-tag tag-intermediate">Средний</span>
+                        <span class="practice-tag tag-type">Пространственная</span>
+                        <span class="practice-tag tag-type">Эмоциональная</span>
+                    </div>
+                </div>
+                <div class="practice-meta">
+                    <div class="practice-duration-large">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                        </svg>
+                        15-25 минут
+                    </div>
+                    <div class="practice-frequency">2-3 раза в неделю</div>
+                </div>
+            </div>
+
+            <div class="practice-content">
+                <div class="practice-left">
+                    <h4>📖 Описание техники</h4>
+                    <p class="practice-description">
+                        Ключевая практика «Золотой Коллекции». Вы последовательно расслабляете тело, создавая «налёты расслабления», 
+                        пока не достигнете состояния, когда мышечное расслабление напрямую активирует центры положительных эмоций.
+                        Это мост между телесным и эмоциональным уровнями практики.
+                    </p>
+
+                    <h4>🚀 Пошаговая инструкция</h4>
+                    <div class="practice-steps-detailed">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h5>Распахните объём тела</h5>
+                                <p>Закройте глаза. Почувствуйте всё тело целиком — его границы, вес, температуру. Создайте ощущение «объёма».</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h5>Налёты расслабления</h5>
+                                <p>С каждым выдохом наносите «налёт расслабления» на всё тело. Представьте, что мышцы стекают по костям вниз.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h5>Низ живота</h5>
+                                <p>Направьте внимание в область ниже пупка. Расслабьте эту зону. Почувствуйте тепло и приятные ощущения.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h5>Распахните грудную клетку</h5>
+                                <p>Расслабьте грудь так, чтобы появилось чувство открытости, эмпатии. Это зона «влюблённости в мир».</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h5>Точка между бровей</h5>
+                                <p>30% внимания направьте в область «третьего глаза». Расслабьте лоб, брови, виски.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h5>Трёхкомпонентное удовольствие</h5>
+                                <p>Соедините все три зоны: живот + грудь + голова. Позвольте потоку приятных ощущений течь непрерывно.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-right">
+                    <h4>🧠 Воздействие на мозг</h4>
+                    <div class="brain-effects">
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-up"></div>
+                            <span>Прилив крови к лобной доле</span>
+                            <span class="effect-value positive">+35%</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-up"></div>
+                            <span>Выброс эндорфинов</span>
+                            <span class="effect-value positive">↑↑</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-down"></div>
+                            <span>Мышечное напряжение</span>
+                            <span class="effect-value negative">-40%</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-balance"></div>
+                            <span>Вагусный тонус</span>
+                            <span class="effect-value positive">↑</span>
+                        </div>
+                    </div>
+
+                    <h4>🎯 Зоны воздействия</h4>
+                    <div class="brain-effects">
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator" style="background: var(--accent-red);"></div>
+                            <span>Свадхистхана (низ живота)</span>
+                            <span class="effect-value">Сексуальная энергия</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator" style="background: var(--accent-green);"></div>
+                            <span>Анахата (грудь)</span>
+                            <span class="effect-value">Эмпатия, любовь</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator" style="background: var(--accent-purple);"></div>
+                            <span>Аджна (межбровье)</span>
+                            <span class="effect-value">Ясность</span>
+                        </div>
+                    </div>
+
+                    <div class="practice-tips">
+                        <h5>✓ Советы</h5>
+                        <ul>
+                            <li>Не стесняйтесь того, что вам становится хорошо</li>
+                            <li>Следите за каждым миллиметром расслабления</li>
+                            <li>Прямая спина не обязательна — комфорт важнее</li>
+                            <li>Можно практиковать лёжа</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-warnings">
+                        <h5>⚠ Предостережения</h5>
+                        <ul>
+                            <li>Не создавайте доминанту только в одной зоне</li>
+                            <li>Сохраняйте объём всего тела</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice 3: Безопорное состояние -->
+        <div class="practice-detail fade-in">
+            <div class="practice-header-large">
+                <div class="practice-icon-large" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(167, 139, 250, 0.2));">✨</div>
+                <div class="practice-title-block">
+                    <h3>Безопорное состояние (Ригпа)</h3>
+                    <p>Высшая форма медитации — чистое присутствие без объекта концентрации</p>
+                    <div class="practice-tags">
+                        <span class="practice-tag tag-advanced">Продвинутый</span>
+                        <span class="practice-tag tag-type">Безопорная</span>
+                        <span class="practice-tag tag-type">Дзогчен</span>
+                    </div>
+                </div>
+                <div class="practice-meta">
+                    <div class="practice-duration-large">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                        </svg>
+                        10-60 минут
+                    </div>
+                    <div class="practice-frequency">После освоения опорных</div>
+                </div>
+            </div>
+
+            <div class="practice-content">
+                <div class="practice-left">
+                    <h4>📖 Описание техники</h4>
+                    <p class="practice-description">
+                        Ригпа (тиб. རིག་པ་) — природа ума, изначальное осознавание. В этой практике вы прекращаете любую деятельность 
+                        и просто пребываете в чистом присутствии. Нет объекта медитации, нет «медитирующего», нет цели. 
+                        Только ясное осознавание всего происходящего без вмешательства.
+                    </p>
+
+                    <h4>🚀 Пошаговая инструкция</h4>
+                    <div class="practice-steps-detailed">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h5>Подготовка через опорную практику</h5>
+                                <p>Начните с «Распускания тела». Достигните состояния расслабленности и положительных эмоций.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h5>Откройте глаза</h5>
+                                <p>Мягко откройте глаза. Не фиксируйте взгляд. Пусть зрение будет расфокусированным, панорамным.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h5>Прекратите деятельность</h5>
+                                <p>Не давайте никаких команд. Не контролируйте дыхание, тело, мысли. Просто перестаньте что-либо делать.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h5>Наблюдайте без вмешательства</h5>
+                                <p>Мысли возникают — пусть. Эмоции появляются — пусть. Ощущения меняются — пусть. Вы только свидетель.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h5>Не создавайте «деятеля»</h5>
+                                <p>Нет того, кто медитирует. Нет практики. Нет цели. Есть только это — прямо сейчас.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4>💡 Ключевой принцип</h4>
+                    <p class="practice-description" style="font-style: italic; border-left: 3px solid var(--accent-gold); padding-left: 1rem;">
+                        «Сначала мысли делали меня, теперь я делаю мысли» — когда вы видите, что мышление и сознание лежат в разных категориях, 
+                        происходит «разотождествление с собственным Я». Мысли становятся просто явлениями, проплывающими по экрану сознания.
+                    </p>
+                </div>
+
+                <div class="practice-right">
+                    <h4>🧠 Воздействие на мозг</h4>
+                    <div class="brain-effects">
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-balance"></div>
+                            <span>Синхронизация полушарий</span>
+                            <span class="effect-value positive">↑↑↑</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-down"></div>
+                            <span>Сеть пассивного режима (DMN)</span>
+                            <span class="effect-value negative">↓↓</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-up"></div>
+                            <span>Гамма-волны (25-100 Гц)</span>
+                            <span class="effect-value positive">↑↑</span>
+                        </div>
+                        <div class="brain-effect-item">
+                            <div class="effect-indicator effect-balance"></div>
+                            <span>Целостность восприятия</span>
+                            <span class="effect-value positive">MAX</span>
+                        </div>
+                    </div>
+
+                    <h4>⚡ Признаки правильной практики</h4>
+                    <div class="practice-tips" style="background: var(--accent-purple-dim);">
+                        <h5 style="color: var(--accent-purple);">✦ Что вы можете почувствовать</h5>
+                        <ul>
+                            <li>Ощущение «расширения» сознания</li>
+                            <li>Мысли замедляются или исчезают</li>
+                            <li>Чувство глубокого покоя</li>
+                            <li>«Растворение» границ тела</li>
+                            <li>Ясность без напряжения</li>
+                        </ul>
+                    </div>
+
+                    <div class="practice-warnings">
+                        <h5>⚠ Частые ошибки</h5>
+                        <ul>
+                            <li>Ожидание чего-то особенного</li>
+                            <li>Создание напряжения «я медитирую»</li>
+                            <li>Борьба с мыслями</li>
+                            <li>Засыпание (притормозите, но не теряйте ясность)</li>
+                            <li>Практика без подготовки (нужен фундамент сенсорики)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monthly Program -->
+    <section id="program" class="program-section">
+        <div class="section-header fade-in">
+            <span class="section-label">Программа</span>
+            <h2>План на месяц</h2>
+            <p>Структурированный путь от новичка к устойчивой практике</p>
+        </div>
+
+        <div class="program-timeline">
+            <!-- Week 1 -->
+            <div class="week-block fade-in">
+                <div class="week-label">
+                    <span>Неделя</span>
+                    <strong>1</strong>
+                </div>
+                <div class="week-content">
+                    <h4>Фундамент: Дыхание</h4>
+                    <p>Освоение базовой техники анапанасати. Формирование привычки ежедневной практики.</p>
+                    <div class="week-schedule">
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🌅</div>
+                            <span>Утро: Анапанасати 5-10 мин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🌙</div>
+                            <span>Вечер: Анапанасати 5-10 мин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">📖</div>
+                            <span>Изучение: Лекция о дыхании</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 2 -->
+            <div class="week-block fade-in">
+                <div class="week-label">
+                    <span>Неделя</span>
+                    <strong>2</strong>
+                </div>
+                <div class="week-content">
+                    <h4>Тело: Развитие сенсорики</h4>
+                    <p>Добавление телесных практик. Развитие чувствительности к ощущениям.</p>
+                    <div class="week-schedule">
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🌅</div>
+                            <span>Утро: Анапанасати 10 мин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🧘</div>
+                            <span>День: Распускание тела 15 мин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🌙</div>
+                            <span>Вечер: Сканирование тела</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🏃</div>
+                            <span>+ Йога или растяжка</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 3 -->
+            <div class="week-block fade-in">
+                <div class="week-label">
+                    <span>Неделя</span>
+                    <strong>3</strong>
+                </div>
+                <div class="week-content">
+                    <h4>Эмоции: Положительные центры</h4>
+                    <p>Работа с эмоциональной сферой. Практика «трёхкомпонентного удовольствия».</p>
+                    <div class="week-schedule">
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🌅</div>
+                            <span>Утро: Распускание + эмоции 15 мин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">💛</div>
+                            <span>День: Практика благодарности</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🌙</div>
+                            <span>Вечер: Анапанасати 15 мин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">📖</div>
+                            <span>Изучение: Нейрофизиология эмоций</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Week 4 -->
+            <div class="week-block fade-in">
+                <div class="week-label">
+                    <span>Неделя</span>
+                    <strong>4</strong>
+                </div>
+                <div class="week-content">
+                    <h4>Интеграция: Первые шаги к безопорному</h4>
+                    <p>Пробы безопорного состояния. Интеграция практики в повседневность.</p>
+                    <div class="week-schedule">
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🌅</div>
+                            <span>Утро: Полная практика 20 мин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">✨</div>
+                            <span>День: Безопорное 5-10 мин</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🚶</div>
+                            <span>Практика в движении</span>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-icon">🌙</div>
+                            <span>Вечер: Свободная практика</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mental Health Section -->
+    <section id="mental" class="mental-health-section">
+        <div class="section-header fade-in">
+            <span class="section-label">Саморегуляция</span>
+            <h2>Медитация при психических состояниях</h2>
+            <p>Как практика помогает при различных расстройствах и состояниях</p>
+        </div>
+
+        <div class="disorders-grid">
+            <div class="disorder-card fade-in">
+                <div class="disorder-header">
+                    <div class="disorder-icon">😔</div>
+                    <h4>Депрессия</h4>
+                </div>
+                <p>Перекос в сторону «красных зон». Миндалина гиперактивна, центры удовольствия подавлены.</p>
+                <div class="solution-block">
+                    <h5>✓ Рекомендуемые практики</h5>
+                    <p>Телесные медитации, «Распускание тела», активация через расслабление. При тяжёлых формах — в сочетании с терапией.</p>
+                </div>
+            </div>
+
+            <div class="disorder-card fade-in">
+                <div class="disorder-header">
+                    <div class="disorder-icon">😰</div>
+                    <h4>Тревожное расстройство</h4>
+                </div>
+                <p>Лёгкая возбудимость миндалины. Мозг в постоянном режиме «сканирования угроз».</p>
+                <div class="solution-block">
+                    <h5>✓ Рекомендуемые практики</h5>
+                    <p>Анапанасати притормаживает систему. ГАМК-нейроны активируются и тормозят миндалину. 8 недель снижают тревогу на 40%.</p>
+                </div>
+            </div>
+
+            <div class="disorder-card fade-in">
+                <div class="disorder-header">
+                    <div class="disorder-icon">🔄</div>
+                    <h4>Биполярное расстройство</h4>
+                </div>
+                <p>Качели между маниакальной и депрессивной фазами. Лимбическая система нестабильна.</p>
+                <div class="solution-block">
+                    <h5>✓ Рекомендуемые практики</h5>
+                    <p>Балансирующие медитации. В маниакальной фазе — притормаживание. В депрессивной — мягкая активация. Практиковать в стабильном состоянии.</p>
+                </div>
+            </div>
+
+            <div class="disorder-card fade-in">
+                <div class="disorder-header">
+                    <div class="disorder-icon">🔁</div>
+                    <h4>ОКР (Обсессии)</h4>
+                </div>
+                <p>Зацикленные паттерны возбуждения. Мозг «застревает» в петлях повторяющихся мыслей.</p>
+                <div class="solution-block">
+                    <h5>✓ Рекомендуемые практики</h5>
+                    <p>Развитие наблюдателя помогает видеть циклы. Анапанасати тренирует переключение внимания и активное торможение.</p>
+                </div>
+            </div>
+
+            <div class="disorder-card fade-in">
+                <div class="disorder-header">
+                    <div class="disorder-icon">💥</div>
+                    <h4>ПТСР</h4>
+                </div>
+                <p>Травматические рефлекторные дуги. Миндалина мгновенно реагирует на триггеры.</p>
+                <div class="solution-block">
+                    <h5>✓ Рекомендуемые практики</h5>
+                    <p>Работа с мышечной чувствительностью. Создание новых ассоциаций через расслабление. Требует времени и мягкого подхода.</p>
+                </div>
+            </div>
+
+            <div class="disorder-card fade-in">
+                <div class="disorder-header">
+                    <div class="disorder-icon">📱</div>
+                    <h4>Цифровая зависимость</h4>
+                </div>
+                <p>Дофаминовые петли от соцсетей. Мезолимбическая система «подсажена» на быстрые награды.</p>
+                <div class="solution-block">
+                    <h5>✓ Рекомендуемые практики</h5>
+                    <p>Осознанность помогает увидеть механизм. Диверсификация источников удовольствия через телесные практики.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section fade-in">
+        <div class="cta-content">
+            <h2>Начните практиковать<br>уже сегодня</h2>
+            <p>Присоединяйтесь к курсу «Эксперт Медитации» и откройте для себя Золотую Коллекцию практик</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#practices" class="btn btn-primary">Начать с Анапанасати</a>
+                <a href="#program" class="btn btn-secondary">Смотреть программу</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Эксперт Медитации</div>
+        <ul class="footer-links">
+            <li><a href="#about">О курсе</a></li>
+            <li><a href="#practices">Практики</a></li>
+            <li><a href="#brain">Нейронаука</a></li>
+            <li><a href="#program">Программа</a></li>
+        </ul>
+        <p class="footer-bottom">© 2026 Золотая Коллекция Медитаций • Все материалы из курса «Эксперт Медитации»</p>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Nav background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10, 10, 15, 0.95)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 15, 0.8)';
+            }
+        });
+
+        // Brain zone hover effects
+        document.querySelectorAll('.brain-zone').forEach(zone => {
+            zone.addEventListener('mouseenter', function() {
+                this.style.filter = 'brightness(1.5) drop-shadow(0 0 15px currentColor)';
+            });
+            zone.addEventListener('mouseleave', function() {
+                this.style.filter = '';
+            });
+        });
+
+        // Animate progress bars on scroll
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.progress-fill').forEach(fill => {
+                        const height = fill.style.height;
+                        fill.style.height = '0';
+                        setTimeout(() => {
+                            fill.style.height = height;
+                        }, 300);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.progress-chart').forEach(chart => {
+            progressObserver.observe(chart);
+        });
+    </script>
+</body>
+</html>
